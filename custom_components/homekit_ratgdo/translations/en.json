@@ -1,0 +1,124 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Add a ratgdo (HomeKit firmware)",
+        "description": "The ratgdo stays paired to Apple Home. Home Assistant reaches it through its own web page. A user name and password are only needed if the web password is switched on in the ratgdo's settings; they are used for commands, never for reading the state.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "username": "User name",
+          "password": "Password"
+        },
+        "data_description": {
+          "host": "Name or address of the ratgdo, for example 192.0.2.80 or garage-door.local.",
+          "port": "The web page's port. Leave at 80 unless you changed it.",
+          "username": "Leave empty if the web password is switched off. The firmware's default is admin.",
+          "password": "Leave empty if the web password is switched off."
+        }
+      },
+      "login": {
+        "title": "Log in to {name}",
+        "description": "The web password is switched on in this ratgdo. Home Assistant needs the login to open and close the door, switch the light and lock the remotes.",
+        "data": {
+          "username": "User name",
+          "password": "Password"
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "Add the ratgdo {name}?",
+        "description": "Found a ratgdo with the HomeKit firmware at {host}. It stays paired to Apple Home; Home Assistant reaches it through its own web page."
+      },
+      "reauth_confirm": {
+        "title": "Log in to {name} again",
+        "description": "The ratgdo asked for a login and did not accept the stored one, or its web password was switched on. The state is still read; commands need the login.",
+        "data": {
+          "username": "User name",
+          "password": "Password"
+        }
+      },
+      "reconfigure": {
+        "title": "Change how {name} is reached",
+        "description": "Change the address or the login. It must be the same ratgdo.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "username": "User name",
+          "password": "Password"
+        },
+        "data_description": {
+          "password": "Leave empty to keep the stored password."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The device does not answer at this address.",
+      "invalid_auth": "The ratgdo did not accept this user name and password.",
+      "invalid_host": "This is not a host name or address.",
+      "not_ratgdo": "Something answers at this address, but not like a ratgdo with the HomeKit firmware.",
+      "password_required": "The web password is switched on in this ratgdo. Enter the password."
+    },
+    "abort": {
+      "already_configured": "This ratgdo is already set up.",
+      "not_ratgdo": "The device does not look like a ratgdo with the HomeKit firmware.",
+      "reauth_successful": "The login was accepted.",
+      "reconfigure_successful": "The changes were saved.",
+      "wrong_device": "A different device answers at this address (another MAC address). Nothing was changed."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "obstruction": {
+        "name": "Obstruction"
+      },
+      "vehicle_present": {
+        "name": "Vehicle"
+      }
+    },
+    "light": {
+      "light": {
+        "name": "Light"
+      }
+    },
+    "lock": {
+      "remote_lockout": {
+        "name": "Remote lockout"
+      }
+    },
+    "sensor": {
+      "vehicle_status": {
+        "name": "Vehicle status",
+        "state": {
+          "away": "Away",
+          "arriving": "Arriving",
+          "departing": "Departing",
+          "parked": "Parked"
+        }
+      },
+      "vehicle_distance": {
+        "name": "Vehicle distance"
+      },
+      "wifi_signal": {
+        "name": "Wi-Fi signal"
+      },
+      "open_duration": {
+        "name": "Opening time"
+      },
+      "close_duration": {
+        "name": "Closing time"
+      }
+    }
+  },
+  "exceptions": {
+    "command_failed": {
+      "message": "The ratgdo did not carry out the command: {error}"
+    },
+    "login_needed": {
+      "message": "The ratgdo asks for a login and did not accept the stored one. Enter the user name and password under Settings, Devices & services."
+    },
+    "wrong_device": {
+      "message": "A different device answers at {host} (another MAC address). Change the address of this ratgdo with Reconfigure."
+    }
+  }
+}

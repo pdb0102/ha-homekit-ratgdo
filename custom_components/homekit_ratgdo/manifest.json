@@ -1,0 +1,13 @@
+{
+  "domain": "homekit_ratgdo",
+  "name": "Garage Door",
+  "codeowners": ["@pdb0102"],
+  "config_flow": true,
+  "documentation": "https://github.com/pdb0102/ha-homekit-ratgdo",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/pdb0102/ha-homekit-ratgdo/issues",
+  "requirements": [],
+  "version": "0.2.0",
+  "zeroconf": ["_ratgdo._tcp.local."]
+}

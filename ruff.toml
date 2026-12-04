@@ -1,0 +1,25 @@
+# Lint settings in the spirit of Home Assistant's own.
+line-length = 100
+target-version = "py314"
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP", "ASYNC", "S", "SIM", "RUF", "PL", "D", "C4", "PIE", "RET", "T20", "BLE", "LOG", "G", "SLF"]
+ignore = [
+    "D203", "D213",   # docstring layout: the other of each pair is used
+    "D401", "D105", "D107", "D402", "D403", "D301", "D205", "D104",
+    "PLR0917", "RUF012", "SIM102", "B023",
+    "PLR0911", "PLR0912", "PLR0913", "PLR0915", "PLR2004", "PLC0415",
+    "S101",           # assert in tests
+    "E501",
+]
+
+[lint.per-file-ignores]
+"tests/*" = ["S", "D103", "PLR", "ASYNC"]
+"tools/*" = ["T20", "S104", "ASYNC230", "ASYNC109", "PLR", "SLF"]
+# Home Assistant must be imported before anything imports httpx.
+"tools/smoke_ha.py" = ["T20", "S", "I001", "E402", "ASYNC109", "SLF", "PLR"]
+
+[lint.isort]
+force-sort-within-sections = true
+known-first-party = ["custom_components", "fake_ratgdo"]
+combine-as-imports = true
